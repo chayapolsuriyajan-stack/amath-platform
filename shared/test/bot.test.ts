@@ -75,7 +75,7 @@ describe('bot move search', () => {
     const hard = findMovesSync(searchMoves(emptyBoard(), rack, true, LEVELS.hard.limits), 5000);
     expect(hard.some((m) => m.blanks > 0)).toBe(true);
     expect(hard.every((m) => m.blanks <= 2)).toBe(true);
-  });
+  }, 15_000); // two searches, each budgeted up to 5 s
 
   it('finds nothing when nothing can be played', () => {
     const rack = rackOf(['=', '=', '=', '+', '+', '-', '×/÷', '+/-']);
